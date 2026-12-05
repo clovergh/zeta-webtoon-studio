@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제타 애니웹툰 스튜디오</title><link rel="stylesheet" href="src/editor.css">
+</head>
+<body>
+<header class="bar"><div class="identity"><span class="logo" aria-hidden="true">✦</span><div>제타 애니웹툰 스튜디오<small>UNOFFICIAL · LOCAL EDITOR</small></div></div><div class="bar-actions"><button type="button" id="sample">샘플 불러오기</button><button type="button" class="primary" id="export">HTML 내보내기</button></div></header>
+<div class="workspace">
+<section class="edit" aria-labelledby="edit-title">
+<div class="label">EPISODE STUDIO</div><h1 id="edit-title">플레이한 이야기를<br>웹툰 한 화로.</h1>
+<p class="hint">제타 웹에서 대사를 드래그한 뒤 우클릭 → <strong>웹툰에 선택한 대사 추가</strong>. 직접 쓰려면 아래 <strong>빈 컷 추가</strong>를 눌러요.</p>
+<div class="fields"><label>제목<input id="title" maxlength="70" placeholder="이야기의 제목"></label><label>원본 플롯 링크 <small>선택</small><input id="plot" type="url" placeholder="공개 제타 플롯 주소를 붙여 넣으세요"><small id="plot-help">링크를 넣으면 독자가 같은 플롯에서 자기 이야기를 시작할 수 있어요.</small></label></div>
+<div class="cuts-bar"><strong>장면 <span id="count"></span></strong><button id="add" type="button">＋ 빈 컷 추가</button></div>
+<div id="cards"></div><button id="clear" class="quiet" type="button">초안 비우기</button>
+</section>
+<section class="view" aria-label="세로 웹툰 미리보기"><div class="view-top"><span><i></i> 독자 화면</span><button id="replay" type="button">↻ 다시 재생</button></div><iframe id="preview" title="웹툰 독자 화면" sandbox="allow-scripts"></iframe></section>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<template id="card"><article class="card"><div class="card-head"><b class="num"></b><div class="reorder"><button type="button" class="up" title="앞으로" aria-label="앞으로">↑</button><button type="button" class="down" title="뒤로" aria-label="뒤로">↓</button><button type="button" class="remove" aria-label="컷 삭제">삭제</button></div></div><label>화자<input class="speaker" maxlength="28" placeholder="예: 등불을 든 아이"></label><label>대사 / 지문<textarea class="line" maxlength="480" rows="2" placeholder="예: 나는 등불을 껐다."></textarea></label><div class="options"><label>그림<select class="art"></select></label><label>연출<select class="motion"></select></label></div><label class="upload">내 그림 넣기 <small>(PNG · JPEG · WebP)</small><input class="file" type="file" accept="image/png,image/jpeg,image/webp"></label></article></template>
+<script type="module" src="src/editor.js"></script>
+</body></html>
